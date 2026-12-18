@@ -5,7 +5,7 @@ import { RestoreBackup } from '../app/BackupControls';
 import { ThemePicker } from '../app/ThemePicker';
 import { usePageTitle } from '../app/usePageTitle';
 import { ProfileLine } from '../charts/svg/ProfileLine';
-import { APP_NAME } from '../config';
+import { APP_NAME, BETA } from '../config';
 import { NOT_DIAGNOSTIC, WELCOME } from '../content/copy';
 import { useStore } from '../storage/store';
 import { useUI } from '../app/ui';
@@ -45,7 +45,7 @@ export function Welcome() {
           <h2 id="what-h" style={{ fontSize: '1.3rem' }}>What this is, and isn’t</h2>
           <div className="callout"><p className="prose">{NOT_DIAGNOSTIC}</p></div>
           <p className="prose">{WELCOME.howLong}</p>
-          <p className="prose">{WELCOME.privacy}</p>
+          <p className="prose">{BETA ? WELCOME.privacyBeta : WELCOME.privacy}</p>
           <p><button type="button" className="btn-link" onClick={openSupport}>Need support? Find help now</button></p>
           <p><LoadExampleData /></p>
         </section>

@@ -20,6 +20,7 @@ export const WELCOME = {
   themeHeading: 'How do you like your colours?',
   howLong: 'The core questions take about 18 to 25 minutes. You can do them in chunks, in any order, and come back later.',
   privacy: 'Your answers stay in this browser. Nothing is sent anywhere.',
+  privacyBeta: 'Your answers stay in this browser. Nothing is sent anywhere unless you choose to send a bug report.',
 };
 
 export const TIMEFRAME_TIP = 'Try to think about the last 3 months, including good weeks and hard weeks, not just your best or worst days.';

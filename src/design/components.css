@@ -204,7 +204,11 @@ details.disclosure>summary{min-height:var(--target-min)}
 body{overflow-wrap:break-word}
 .save-status{min-width:min(11.5rem,100%);max-width:100%}
 .header-actions{max-width:100%}
-.pill-option>span,.btn,.row-title,h1,h2,h3{overflow-wrap:anywhere}
+.pill-option>span,.row-title,h1,h2,h3{overflow-wrap:anywhere}
+/* Buttons only break a word if it can't fit at all. (anywhere would let flex squash a button to one letter per line.) */
+.btn{overflow-wrap:break-word}
+.dialog-head{flex-wrap:wrap}
+.dialog-head .btn{flex:none}
 .stack>*,.stack-sm>*,.stack-lg>*,.cluster>*,.page-head>*{min-width:0}
 .key li a,.key li>span{overflow-wrap:anywhere;min-width:0}
 .chart-area>.key,.key ol,.key li,.key li a{min-width:0;max-width:100%}
@@ -217,3 +221,13 @@ body{overflow-wrap:break-word}
   .header-actions{order:3;width:100%;justify-content:space-between}
   .save-status{min-width:0;flex:1 1 auto}
 }
+
+/* Beta: brand with tag, and the Report a bug button on every page */
+.brand{order:1;display:inline-flex;align-items:center;gap:var(--space-2)}
+.app-header .wordmark{order:0}
+.beta-tag{background:var(--butter-strong);color:var(--on-strong);font-weight:600;padding:2px var(--space-3)}
+.feedback-fab{position:fixed;right:var(--space-4);bottom:var(--space-4);z-index:var(--z-sticky);background:var(--surface);box-shadow:var(--shadow-offset);max-width:calc(100% - var(--space-5))}
+html[data-beta] body{padding-bottom:5.5rem}
+.shot-preview{display:block;max-width:100%;max-height:14rem;border:var(--outline-width) solid var(--outline);border-radius:var(--radius-input)}
+@media print{.feedback-fab{display:none}html[data-beta] body{padding-bottom:0}}
+.brand{flex-wrap:wrap;max-width:100%;min-width:0}.beta-tag{font-size:.85rem}

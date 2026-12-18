@@ -4,6 +4,8 @@
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
+  # Private beta: keep out of search results. Remove this line after the beta.
+  X-Robots-Tag: noindex, nofollow
 
 # Built files have hashed names, so they can be cached for a year.
 /assets/*

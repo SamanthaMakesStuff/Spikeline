@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Check, Palette, SlidersHorizontal, TriangleAlert } from 'lucide-react';
-import { APP_NAME } from '../config';
+import { APP_NAME, BETA } from '../config';
 import { useStore } from '../storage/store';
 import { useUI } from './ui';
 
@@ -18,7 +18,7 @@ export function Header() {
           </svg>
           Need support?
         </button>
-      <Link to="/hub" className="wordmark">{APP_NAME}</Link>
+      <span className="brand"><Link to="/hub" className="wordmark">{APP_NAME}</Link>{BETA && <span className="chip beta-tag">Beta</span>}</span>
       <div className="header-actions">
         {/* Fixed width so it never shifts the layout. Announcements go through the shared live region, not this element. */}
         <p className="save-status">

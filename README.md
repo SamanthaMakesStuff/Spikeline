@@ -41,3 +41,7 @@ Check these before you share the address:
 - Leave **Web Analytics** (and any other Cloudflare analytics) switched **off** for this project. Spikeline promises no analytics, and the Privacy page says so.
 - Open the live site once and check the browser console for Content Security Policy errors.
 - Check `src/content/signposting.ts` and `src/pages/Info.tsx` for the `VERIFY` notes: phone numbers, wording and links need checking before launch, and every six months after.
+
+## Beta mode
+
+While `VITE_BETA` is not `false`, the site shows a beta password screen, a Report a bug button on every page, and a Beta tag. Setup, the password, rate limiting and the end-of-beta checklist are in [docs/BETA.md](docs/BETA.md).

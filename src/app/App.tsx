@@ -13,9 +13,14 @@ import { AreaDetail } from '../results/AreaDetail';
 import { Share } from '../pages/Share';
 import { Print } from '../pages/Print';
 import { View } from '../pages/View';
+import { BETA } from '../config';
+import { BetaGate } from '../beta/BetaGate';
+import { FeedbackWidget } from '../beta/FeedbackWidget';
 
 export function App() {
   return (
+    <>
+    <BetaGate>
     <Routes>
       <Route element={<ViewLayout />}>
         <Route path="/view" element={<View />} />
@@ -39,5 +44,8 @@ export function App() {
         <Route path="*" element={<Welcome />} />
       </Route>
     </Routes>
+    </BetaGate>
+    {BETA && <FeedbackWidget />}
+    </>
   );
 }
