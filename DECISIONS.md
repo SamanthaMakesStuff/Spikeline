@@ -49,6 +49,14 @@ Where the build departs from, or fills a gap in, `spikeline-build-brief.md`. The
 - **Phone header:** the wordmark and Need support? share the first row.
 - **Copy:** Spikeprint text is first person; the app’s own results are second person.
 
+## Anonymous counts (owner’s decision: this changes brief non-negotiable 3, “no analytics”)
+- **Principle: build only what is clearly fine.** No cookies, no IDs, no fingerprinting, nothing stored on a device for the general counts, no IP or browser details written anywhere, only fixed-list values (free text can’t get in), and Do Not Track / Global Privacy Control honoured on the browser and the server.
+- **Return visits are opt-in, not opt-out** (the owner first chose opt-out, then asked for nothing in a legal grey area). One calm card on the Hub with two equal buttons; saying no changes nothing; withdrawing deletes the note; turning counts off also withdraws it.
+- **Visits are counted by the Worker** when the front page is requested (so no browser code is needed), with the referrer cut down to a category and a site name. Page loads, not people: unique visitors can’t be counted without tracking.
+- **Not counted:** the optional personal sections (M1, M3, M4, M5, M6, M7), anything made from example data, robots, prefetches, and the stats page itself.
+- **Stored in Cloudflare Workers Analytics Engine** in the owner’s own account; read back through a key-protected `/api/stats`. The key is typed in, never saved. Needs a Cloudflare plan with Analytics Engine; D1 is the fallback.
+- **Legal homework is the owner’s** (controller contact in `PRIVACY_CONTACT`, written legitimate-interests note, ICO guidance), listed in `docs/ANALYTICS.md`.
+
 ## Beta (10-day test with real users)
 - **One switch:** `VITE_BETA` (default on). Off removes the password screen, the bug button, the Beta tag, the footer build number, the beta privacy section, and the search-engine block.
 - **Bug reports break the “nothing leaves your device” promise, so they are strictly opt-in.** Nothing is sent until Send is pressed. The form lists every detail it will send. The details are a fixed list, never answers, notes, name, profile or link contents (the server also drops anything not on the list). Privacy and Welcome wording changes while the beta is on.

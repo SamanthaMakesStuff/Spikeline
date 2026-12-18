@@ -68,7 +68,7 @@ function GateScreen({ onUnlock }: { onUnlock: () => void }) {
 
         <section className="stack-sm" aria-labelledby="priv-h">
           <h2 id="priv-h" style={{ fontSize: '1.4rem' }}>Your privacy</h2>
-          <p className="prose">Your answers stay in your browser, on your device. The only thing that leaves your device is a bug report, and only when you press Send. Reports never include your answers. The form shows you what it will send first.</p>
+          <p className="prose">Your answers stay in your browser, on your device. Apart from anonymous usage counts (explained on the Privacy page), the only thing that leaves your device is a bug report, and only when you press Send. Reports never include your answers. The form shows you what it will send first.</p>
           <p className="prose">Spikeline is a self-reflection tool. It is not a diagnosis. If anything here upsets you, the Need support? button is at the top of every page.</p>
         </section>
 

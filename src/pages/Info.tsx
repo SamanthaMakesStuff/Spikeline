@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SupportContent } from '../app/SupportPanel';
 import { usePageTitle } from '../app/usePageTitle';
-import { APP_NAME, BETA, SHARE_NAME } from '../config';
+import { ANALYTICS, APP_NAME, BETA, PRIVACY_CONTACT, SHARE_NAME } from '../config';
 import { GLOSSARY, IPSATIVE_EXPLAINER, NOT_DIAGNOSTIC } from '../content/copy';
 import { SIGNPOSTING_LAST_VERIFIED } from '../content/signposting';
 
@@ -94,13 +94,37 @@ export function Privacy() {
       <h1>Privacy</h1>
       <section className="stack" aria-labelledby="stored">
         <h2 id="stored" style={{ fontSize: '1.5rem' }}>What is stored, and where</h2>
-        <p className="prose">Your answers, notes and settings are stored in this browser, on this device. They are never sent to a server. {APP_NAME} has no accounts, no analytics and no cookies, and it doesn’t load anything from other websites.</p>
+        <p className="prose">Your answers, notes and settings are stored in this browser, on this device. They are never sent to a server. {APP_NAME} has no accounts and no cookies, and it doesn’t load anything from other websites. It does count how it’s used, in anonymous totals (see below).</p>
         <p className="prose">Because the answers live in this browser, private browsing, clearing your browser data or using a different device will lose them. Save a backup file now and then. A backup is your full set of answers. Keep it to yourself.</p>
       </section>
+      {ANALYTICS && (
+        <section className="stack" aria-labelledby="counts-h">
+          <h2 id="counts-h" style={{ fontSize: '1.5rem' }}>Anonymous counts</h2>
+          <p className="prose">{APP_NAME} counts how it’s used, so we can see what works and improve it. The counts are totals. They don’t identify you, and nobody can tell which count came from you.</p>
+          <h3>What is counted</h3>
+          <ul className="prose stack-sm" style={{ paddingLeft: '1.2rem' }}>
+            <li>The site being opened, and the kind of place it came from, such as a search engine, Instagram, or a link someone sent. We keep only the site’s name, never the full address.</li>
+            <li>A {SHARE_NAME} being made, in which format and for which audience (for example, a PDF for work). Never what’s in it.</li>
+            <li>A shared {SHARE_NAME} link being opened. Never what’s in it.</li>
+            <li>A main section being finished, such as Focus. The more personal optional sections are never counted.</li>
+          </ul>
+          <h3>What is never counted or stored</h3>
+          <p className="prose">Your answers, scores, notes, name, email, IP address, browser details, screen size or location. There are no cookies, and these counts store nothing on your device.</p>
+          <h3>Return visits (only if you say yes)</h3>
+          <p className="prose">If you say yes, a small note is kept on your device with the date of your first visit and your latest visit. That lets us count how many people come back. The note has no ID and nothing else in it. If you say no, or change your mind, it is deleted.</p>
+          <h3>Your choices</h3>
+          <ul className="prose stack-sm" style={{ paddingLeft: '1.2rem' }}>
+            <li>In <Link to="/settings">Settings</Link> you can switch off counting of what’s used, and the return-visit note.</li>
+            <li>If your browser sends Do Not Track or Global Privacy Control, {APP_NAME} counts nothing about you.</li>
+            <li>Delete everything in Settings also clears these choices from your device.</li>
+          </ul>
+          <p className="prose">The counts are kept in the site’s own Cloudflare account, for up to about 3 months, and only the people running {APP_NAME} can see them.{PRIVACY_CONTACT ? <> Questions about your data: {PRIVACY_CONTACT}.</> : null}</p>
+        </section>
+      )}
       {BETA && (
         <section className="stack" aria-labelledby="beta-fb">
           <h2 id="beta-fb" style={{ fontSize: '1.5rem' }}>Bug reports during the beta</h2>
-          <p className="prose">The only information that leaves your device is a bug report, and only when you press Send in the Report a bug form. The form shows you everything it will send first.</p>
+          <p className="prose">Apart from the anonymous counts described above, the only information that leaves your device is a bug report, and only when you press Send in the Report a bug form. The form shows you everything it will send first.</p>
           <ul className="prose stack-sm" style={{ paddingLeft: '1.2rem' }}>
             <li>It sends what you wrote, the kind of report, and technical details about the page you were on (the page name, your window size, browser, and your colour and text settings).</li>
             <li>It can include a screenshot, only if you add one. A screenshot can show your answers, so check it first.</li>

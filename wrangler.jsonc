@@ -6,7 +6,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // Only /api/* runs the Worker. Everything else is served straight from the built site.
-    "run_worker_first": ["/api/*"]
-  }
+    // The Worker runs for /api/* and for opening the site (so visits can be counted). Everything else is served straight from the built site.
+    "run_worker_first": ["/api/*", "/", "/index.html"]
+  },
+  // Anonymous counts go to a dataset in your own Cloudflare account (created automatically on first write).
+  "analytics_engine_datasets": [{ "binding": "ANALYTICS", "dataset": "spikeline_events" }]
 }

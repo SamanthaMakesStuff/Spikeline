@@ -19,8 +19,8 @@ export const WELCOME = {
   subline: `A self-reflection tool for autistic, ADHD and AuDHD adults. Go at your own pace, then share your ${SHARE_NAME} if you want to. Your answers stay on this device.`,
   themeHeading: 'How do you like your colours?',
   howLong: 'The core questions take about 18 to 25 minutes. You can do them in chunks, in any order, and come back later.',
-  privacy: 'Your answers stay in this browser. Nothing is sent anywhere.',
-  privacyBeta: 'Your answers stay in this browser. Nothing is sent anywhere unless you choose to send a bug report.',
+  privacy: 'Your answers stay in this browser. Nothing you answer is sent anywhere. Spikeline only counts how it’s used, in anonymous totals.',
+  privacyBeta: 'Your answers stay in this browser. Nothing you answer is sent anywhere, except a bug report if you choose to send one. Spikeline also counts how it’s used, in anonymous totals.',
 };
 
 export const TIMEFRAME_TIP = 'Try to think about the last 3 months, including good weeks and hard weeks, not just your best or worst days.';
