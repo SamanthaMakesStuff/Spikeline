@@ -5,6 +5,7 @@ import { announce } from '../a11y/announce';
 import { backupFileName, downloadTextFile, serialiseBackup } from '../storage/backup';
 import { useStore } from '../storage/store';
 import { Dialog } from './Dialog';
+import { clearAnalyticsStorage } from '../analytics/prefs';
 
 export function DeleteEverything() {
   const [open, setOpen] = useState(false);
@@ -23,6 +24,7 @@ export function DeleteEverything() {
           <button type="button" className="btn" onClick={() => downloadTextFile(backupFileName(), serialiseBackup(data))}>Save backup first</button>
           <button type="button" className="btn btn-danger" onClick={() => {
             wipe();
+            clearAnalyticsStorage();
             setOpen(false);
             announce('Your answers were deleted from this device');
             navigate('/');

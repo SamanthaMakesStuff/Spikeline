@@ -7,6 +7,7 @@ import { PRESET_BY_ID, defaultSelection, type PresetId, type SectionKey } from '
 import { SpikeprintView } from '../share/SpikeprintView';
 import { buildSpikeprint } from '../share/spikeprint';
 import { useStore } from '../storage/store';
+import { track } from '../analytics/track';
 
 export function Print() {
   const [params] = useSearchParams();
@@ -28,7 +29,7 @@ export function Print() {
   return (
     <div className="page print-page">
       <div className="btn-row no-print">
-        <button type="button" className="btn btn-primary" onClick={() => window.print()}><Printer size={20} strokeWidth={2} aria-hidden="true" /> Print</button>
+        <button type="button" className="btn btn-primary" onClick={() => { if (!example) track({ e: 'share', f: 'print', p: preset }); window.print(); }}><Printer size={20} strokeWidth={2} aria-hidden="true" /> Print</button>
         <Link to="/share" className="btn">Change what’s included</Link>
       </div>
       <h1 className="sr-only">Print my {SHARE_NAME}</h1>

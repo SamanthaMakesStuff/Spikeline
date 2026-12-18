@@ -6,6 +6,7 @@ import { RestoreBackup, SaveBackupButton } from '../app/BackupControls';
 import { BACKGROUND_OPTIONS, COLOUR_OPTIONS, OptionGroup } from '../app/ThemePicker';
 import { usePageTitle } from '../app/usePageTitle';
 import { useStore } from '../storage/store';
+import { PrivacySettings } from '../analytics/PrivacySettings';
 import type { Settings as S } from '../storage/schema';
 
 export function Settings() {
@@ -36,6 +37,8 @@ export function Settings() {
       <OptionGroup<S['layout']> name="s-layout" legend="Questions per screen" value={s.layout} onChange={(layout) => set({ layout })} options={[
         { value: 'auto', label: 'Automatic' }, { value: 'one', label: 'One at a time' }, { value: 'few', label: 'A few at a time' },
       ]} />
+
+      <PrivacySettings />
 
       <section className="stack" aria-labelledby="data-h">
         <h2 id="data-h" style={{ fontSize: '1.5rem' }}>Your answers</h2>

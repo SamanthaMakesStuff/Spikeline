@@ -27,3 +27,12 @@ export const SURVEY_URL = '';
 export const BUILD_ID: string = import.meta.env.VITE_BUILD_ID ?? 'dev';
 /** Endpoint for bug reports: a Cloudflare Pages Function on the same site, so no third party is contacted from the browser. */
 export const FEEDBACK_ENDPOINT = './api/feedback';
+
+// ----- Anonymous counts ---------------------------------------------------------------------------
+// Totals only, with no cookies and no identifiers. See docs/ANALYTICS.md and the Privacy page.
+// Build with VITE_ANALYTICS=false to switch the browser side off completely.
+export const ANALYTICS = import.meta.env.VITE_ANALYTICS !== 'false';
+export const EVENT_ENDPOINT = './api/event';
+export const STATS_ENDPOINT = './api/stats';
+/** Who people can contact about their data. Shown on the Privacy page when set. Add yours before launch. */
+export const PRIVACY_CONTACT = '';

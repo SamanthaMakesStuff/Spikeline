@@ -15,7 +15,7 @@ If Playwright can't find a browser, set `CHROMIUM_PATH` to one you already have.
 
 Screenshots of every main screen in all six themes are in `docs/screenshots/`.
 
-All answers stay in the browser's `localStorage`. There is no server, analytics, cookies or third-party request. Content (item bank, copy, signposting) lives in `src/content/`.
+All answers stay in the browser's `localStorage`. There are no cookies and no third-party requests. Spikeline counts how it is used in anonymous totals only, with no identifiers, and return visits only for people who opt in (see [docs/ANALYTICS.md](docs/ANALYTICS.md)). Content (item bank, copy, signposting) lives in `src/content/`.
 
 ## Deploying to Cloudflare
 
@@ -40,11 +40,15 @@ The security headers (strict Content Security Policy, no referrer, no sniffing, 
 To test the Worker on your own computer: `npm run build`, then `npx wrangler dev` (put test values in `.dev.vars`, copied from `.dev.vars.example`).
 
 Check these before you share the address:
-- Leave **Web Analytics** (and any other Cloudflare analytics) switched **off** for this project. Spikeline promises no analytics, and the Privacy page says so.
+- Leave Cloudflare's own **Web Analytics** (and any other analytics product) switched **off** for this project. Spikeline does its own anonymous counts, and the Privacy page describes exactly those. Anything else would not be covered by it.
 - Open the live site once and check the browser console for Content Security Policy errors.
 - Check `src/content/signposting.ts` and `src/pages/Info.tsx` for the `VERIFY` notes: phone numbers, wording and links need checking before launch, and every six months after.
 
 (The code also works as a Cloudflare **Pages** project: `functions/` holds the same bug-report code in Pages form.)
+
+## Anonymous counts
+
+Visits, where they came from, Spikeprints made, shared links opened, sections finished, and (opt-in) return visits. Setup, the stats page and the privacy checklist are in [docs/ANALYTICS.md](docs/ANALYTICS.md).
 
 ## Beta mode
 

@@ -11,6 +11,7 @@ import { GROUPS, SECTIONS, SECTION_BY_ID } from '../content/sections';
 import { pageForIndex, paginate, sectionProgress, visibleItems, isAnswered } from '../engine/flow';
 import { useStore } from '../storage/store';
 import { TIMEFRAME_TIP } from '../content/copy';
+import { COUNTED_SECTION, track } from '../analytics/track';
 
 function hueClass(group: string): string {
   const hue = GROUPS.find((g) => g.id === group)?.hue;
@@ -59,6 +60,7 @@ function QuestionScreen({ sectionId, index }: { sectionId: SectionId; index: num
   const finish = () => {
     const finished = Array.from(new Set([...(flags.finished ?? []), sectionId]));
     setFlag({ finished });
+    if (COUNTED_SECTION.test(sectionId) && !flags.example) track({ e: 'section', s: sectionId });
     announce('Your answers are saved');
     navigate('/hub');
   };

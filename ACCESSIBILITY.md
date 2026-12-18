@@ -7,6 +7,9 @@
 - **Keyboard:** colour choice on Welcome with keyboard only (no focus jump); Support reachable one keystroke after the skip link, closes with Esc and returns focus; the wheel is tab-reachable with arrow-key movement.
 - **No external requests** on first load or navigation (checked per route).
 
+## Anonymous counts (e2e/analytics.spec.ts)
+- The return-visit choice card, Settings, Privacy and Stats pages pass axe in all six themes. Both answers on the card look identical.
+
 ## Beta screens (e2e/beta.spec.ts)
 - The password screen and the open bug-report form (plain and with the validation error) pass axe in all six themes.
 - The Report a bug button is on every page, works by keyboard (opens, Esc closes, focus returns), never covers the last content, and is hidden when printing.

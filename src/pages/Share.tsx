@@ -15,6 +15,7 @@ import {
 import { SpikeprintView } from '../share/SpikeprintView';
 import { buildSpikeprint, encodeLink } from '../share/spikeprint';
 import { useBusy } from '../share/useBusy';
+import { track } from '../analytics/track';
 import { useStore } from '../storage/store';
 import { SHARE_LINK_SOFT_LIMIT } from '../config';
 
@@ -164,6 +165,7 @@ function GetIt({ data, theme, headingRef, preset }: { data: ReturnType<typeof bu
           return;
         }
         downloadBlob(spikeprintFileName(data.n, 'pdf', fileDate), new Blob([bytes], { type: 'application/pdf' }));
+        if (!data.ex) track({ e: 'share', f: 'pdf', p: preset });
         announce('Your PDF is ready');
       });
     } catch { setError('We couldn’t make the PDF. Try again, or use the Print view instead.'); }
@@ -176,6 +178,7 @@ function GetIt({ data, theme, headingRef, preset }: { data: ReturnType<typeof bu
         const blob = await renderPng(data, { size, theme });
         setAlt(altText(data));
         downloadBlob(spikeprintFileName(data.n, 'png', fileDate, `-${size}`), blob);
+        if (!data.ex) track({ e: 'share', f: 'image', p: preset });
         announce('Your image is ready');
       });
     } catch { setError('We couldn’t make the image. Try again, or use the Print view instead.'); }
@@ -183,6 +186,7 @@ function GetIt({ data, theme, headingRef, preset }: { data: ReturnType<typeof bu
   const makeLink = () => {
     const url = encodeLink(data);
     setLink(url);
+    if (!data.ex) track({ e: 'share', f: 'link', p: preset });
   };
   const copy = async () => {
     const ok = await copyText(link);

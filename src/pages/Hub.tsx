@@ -10,6 +10,7 @@ import { sectionProgress } from '../engine/flow';
 import { computeProfile } from '../scoring/profile';
 import { MIN_SPOKES_FOR_RESULTS } from '../config';
 import { useStore } from '../storage/store';
+import { ConsentCard } from '../analytics/ConsentCard';
 import { useMemo } from 'react';
 
 function statusText(section: Section, optedIn: boolean, p: ReturnType<typeof sectionProgress>): string {
@@ -47,6 +48,8 @@ export function Hub() {
           <p className="muted">Answer in any order. Everything saves as you go.</p>
         </div>
       </div>
+
+      <ConsentCard />
 
       <section aria-labelledby="next-h" className="carry-on">
         <ProgressRing fraction={nextProgress.total ? nextProgress.answered / nextProgress.total : 0} size={64} />

@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { track } from '../analytics/track';
 import { usePageTitle } from '../app/usePageTitle';
 import { SHARE_NAME } from '../config';
 import { PRESET_BY_ID } from '../share/sections';
@@ -12,6 +14,9 @@ export function View() {
   const result = decodeLinkPayload(params.get('d'));
   const colours = useStore((s) => s.data.settings.colours);
   const mode = useStore((s) => s.data.settings.background);
+  const opened = result.ok;
+  // One count when a shared link is opened. Nothing about what is in it.
+  useEffect(() => { if (opened) track({ e: 'link_opened' }); }, [opened]);
   usePageTitle(result.ok ? `${SHARE_NAME}: ${PRESET_BY_ID[result.data.p].title}` : `${SHARE_NAME}`);
 
   if (!result.ok) {

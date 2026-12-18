@@ -13,11 +13,16 @@ import { AreaDetail } from '../results/AreaDetail';
 import { Share } from '../pages/Share';
 import { Print } from '../pages/Print';
 import { View } from '../pages/View';
+import { Stats } from '../pages/Stats';
 import { BETA } from '../config';
+import { useEffect } from 'react';
+import { noteVisit } from '../analytics/visits';
 import { BetaGate } from '../beta/BetaGate';
 import { FeedbackWidget } from '../beta/FeedbackWidget';
 
 export function App() {
+  // Return visits are noted only for people who said yes.
+  useEffect(() => noteVisit(), []);
   return (
     <>
     <BetaGate>
@@ -41,6 +46,7 @@ export function App() {
         <Route path="/next-steps" element={<NextSteps />} />
         <Route path="/about-this-tool" element={<AboutTool />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/stats" element={<Stats />} />
         <Route path="*" element={<Welcome />} />
       </Route>
     </Routes>
