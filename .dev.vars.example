@@ -1,0 +1,4 @@
+# For testing the bug-report function on your own computer with `npx wrangler dev`.
+# Copy this file to .dev.vars (which git ignores) and fill it in. Never commit real keys.
+RESEND_API_KEY=re_your_key_here
+FEEDBACK_TO=you@example.com

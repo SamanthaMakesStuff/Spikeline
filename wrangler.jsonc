@@ -1,0 +1,12 @@
+{
+  // IMPORTANT: "name" must match the name of your Worker in the Cloudflare dashboard, or the build will complain.
+  "name": "spikeline",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only /api/* runs the Worker. Everything else is served straight from the built site.
+    "run_worker_first": ["/api/*"]
+  }
+}

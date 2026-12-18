@@ -8,26 +8,44 @@ The beta adds three things, all controlled by one switch (`VITE_BETA`, on by def
 
 ## 1. Set up bug reports (do this before sharing the link)
 
-Bug reports are sent by a small server function in `functions/api/feedback.ts`, which Cloudflare Pages runs for you automatically. It needs an email service to send the email. These steps use [Resend](https://resend.com), which has a free tier.
+Bug reports are emailed by a small piece of server code that runs on Cloudflare at `/api/feedback`. It needs an email service to do the sending. These steps use [Resend](https://resend.com), which has a free tier.
 
-1. Make a Resend account **using the address that should receive reports**. Without a verified domain, Resend only lets you send to your own account address, and from its own `onboarding@resend.dev` sender. (Check Resend's current rules, as free-tier limits change. To send from your own domain, verify the domain in Resend.)
-2. In Resend, create an **API key**.
-3. In Cloudflare: **Workers & Pages → your project → Settings → Variables and Secrets**. Add these for **Production** (and Preview, if you want to test on preview addresses):
+### 1a. Resend
+1. Make a Resend account **using the address that should receive reports**. Without a verified domain, Resend only lets you send to your own account address, and from its own `onboarding@resend.dev` sender. (Check Resend's current rules, as free-tier limits change.)
+2. Create an **API key** (sending access is enough) and copy it. It is only shown once.
 
-   | Name | Value | Type |
-   |---|---|---|
-   | `RESEND_API_KEY` | the key from Resend | **Secret** |
-   | `FEEDBACK_TO` | the email address that should receive reports | Plaintext |
-   | `FEEDBACK_FROM` | optional, for example `Spikeline beta <beta@yourdomain.com>` (needs a verified domain) | Plaintext |
+### 1b. Cloudflare: make sure the project can run code
+The repo has a `wrangler.jsonc` file, so Cloudflare deploys the site **as a Worker with static assets**, and the Worker handles `/api/feedback`. In the Cloudflare dashboard (**Workers & Pages → your project → Settings**):
 
-4. **Redeploy** (Deployments → the latest one → Retry deployment). Variables only apply to new deployments.
-5. **Test it.** Open the live site, enter the password, press **Report a bug**, send a report, and check your inbox and spam folder. If the form says it couldn't send, the most likely cause is a missing variable (the function answers "not configured") or a wrong API key. Look in Cloudflare under **Workers & Pages → your project → Functions → Real-time logs**.
+1. **Name:** the Worker's name must match the `"name"` line at the top of `wrangler.jsonc` (it says `spikeline`). If your project has a different name, change that line to match.
+2. **Build** section: **Build command** `npm run build`, **Deploy command** `npx wrangler deploy`.
+3. **Build variables and secrets** (this is the build section, not the runtime one): add `NODE_VERSION` = `22`.
+4. Merge the branch into `main` (or whichever branch the project builds from) so that Cloudflare builds it. A successful deploy creates the Worker code, which is what allows runtime variables in the next step.
+
+The error "Variables cannot be added to a Worker that only has static assets" means the project has no Worker code yet. It goes away after a deploy that includes `wrangler.jsonc`.
+
+### 1c. Cloudflare: add the two settings
+Go to **Settings → Variables and Secrets** (the runtime one) and add both as type **Secret**:
+
+| Name | Value |
+|---|---|
+| `RESEND_API_KEY` | the key from Resend |
+| `FEEDBACK_TO` | the email address that should receive reports |
+
+Optional: `FEEDBACK_FROM`, for example `Spikeline beta <beta@yourdomain.com>` (needs a verified domain in Resend). Use **Secret** for these too. Plain-text variables that are set only in the dashboard can be wiped by the next deploy, but secrets stay.
+
+Saving them applies straight away. If it doesn't, redeploy.
+
+### 1d. Test it
+1. Open the live site, enter the password, press **Report a bug**, write a message, add a screenshot, and press **Send report**. (Wait a couple of seconds first, since instant submissions are treated as spam.)
+2. Check your inbox **and spam**. The subject starts with `[Spikeline beta]`.
+3. If it says it couldn't send, open **Workers & Pages → your project → Logs** (turn on Real-time logs) and try again. "not_configured" in the response means a setting is missing. A message about the email service refusing means a wrong key, or an address that isn't your Resend account address.
 
 The email address is kept only in Cloudflare's settings, so it is not in the code or the public site.
 
 ### Protect the form from spam
 
-The form is public, so anyone who finds the address could post to it. The function already refuses other websites, hidden-field bots, instant submissions, non-image files and large files. Add one more layer in Cloudflare: **Security → WAF → Rate limiting rules → Create rule**, matching **URI Path equals `/api/feedback`**, for example **5 requests per 10 minutes per IP address**, action **Block**. (Check which rate-limiting features your plan includes.)
+The form is public, so anyone who finds the address could post to it. The function already refuses other websites, hidden-field bots, instant submissions, non-image files and large files. Add one more layer in Cloudflare (on your site's domain, under **Security → WAF → Rate limiting rules → Create rule**; rules need a domain on Cloudflare, so this isn't available on a plain `workers.dev` address), matching **URI Path equals `/api/feedback`**, for example **5 requests per 10 minutes per IP address**, action **Block**. (Check which rate-limiting features your plan includes.)
 
 ## 2. The password
 
@@ -61,7 +79,7 @@ Reports can contain personal data (an email address, a screenshot, and what peop
 
 ## 6. Ending the beta
 
-1. In Cloudflare, add the variable `VITE_BETA` = `false` (plaintext) and redeploy. The password screen, bug button, Beta tag, footer build number and the beta section of the Privacy page all disappear, and the build stops blocking search engines.
-2. Delete `RESEND_API_KEY` and `FEEDBACK_TO` from Cloudflare, revoke the key in Resend, and remove the rate-limit rule. (To remove the function completely, delete the `functions/` folder and `public/_routes.json`.)
+1. In Cloudflare, under **Settings → Build → Build variables and secrets**, add `VITE_BETA` = `false` and redeploy. (It must be a **build** variable, because it is read while the site is built.) The password screen, bug button, Beta tag, footer build number and the beta section of the Privacy page all disappear, and the build stops blocking search engines.
+2. Delete `RESEND_API_KEY` and `FEEDBACK_TO` from Cloudflare, revoke the key in Resend, and remove the rate-limit rule. (To remove the bug-report code completely, delete the `worker/` and `functions/` folders and `public/_routes.json`, and remove `main` and `run_worker_first` from `wrangler.jsonc`.)
 3. Delete the report emails once you have worked through them.
 4. Check the live site: no password screen, no bug button, and the support numbers and links verified (see the `VERIFY` notes).
