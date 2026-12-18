@@ -7,6 +7,10 @@
 - **Keyboard:** colour choice on Welcome with keyboard only (no focus jump); Support reachable one keystroke after the skip link, closes with Esc and returns focus; the wheel is tab-reachable with arrow-key movement.
 - **No external requests** on first load or navigation (checked per route).
 
+## Beta screens (e2e/beta.spec.ts)
+- The password screen and the open bug-report form (plain and with the validation error) pass axe in all six themes.
+- The Report a bug button is on every page, works by keyboard (opens, Esc closes, focus returns), never covers the last content, and is hidden when printing.
+
 ## More automated checks (e2e/polish.spec.ts)
 - One `h1`, one `main`, a skip link and `lang="en-GB"` on every route; page titles change per route ("Questions 4 to 6 of 11 · Talking and writing").
 - Targets at least 44×44px and text never below 15px (14px inside chart SVG). This check found and fixed footer links, the wordmark, key links, phone-number links and small badge numbers.

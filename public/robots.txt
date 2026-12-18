@@ -1,0 +1,3 @@
+# Private beta: please don't index this site. Remove this file's Disallow line after the beta.
+User-agent: *
+Disallow: /

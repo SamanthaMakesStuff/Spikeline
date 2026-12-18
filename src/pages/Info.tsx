@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SupportContent } from '../app/SupportPanel';
 import { usePageTitle } from '../app/usePageTitle';
-import { APP_NAME, SHARE_NAME } from '../config';
+import { APP_NAME, BETA, SHARE_NAME } from '../config';
 import { GLOSSARY, IPSATIVE_EXPLAINER, NOT_DIAGNOSTIC } from '../content/copy';
 import { SIGNPOSTING_LAST_VERIFIED } from '../content/signposting';
 
@@ -97,6 +97,19 @@ export function Privacy() {
         <p className="prose">Your answers, notes and settings are stored in this browser, on this device. They are never sent to a server. {APP_NAME} has no accounts, no analytics and no cookies, and it doesn’t load anything from other websites.</p>
         <p className="prose">Because the answers live in this browser, private browsing, clearing your browser data or using a different device will lose them. Save a backup file now and then. A backup is your full set of answers. Keep it to yourself.</p>
       </section>
+      {BETA && (
+        <section className="stack" aria-labelledby="beta-fb">
+          <h2 id="beta-fb" style={{ fontSize: '1.5rem' }}>Bug reports during the beta</h2>
+          <p className="prose">The only information that leaves your device is a bug report, and only when you press Send in the Report a bug form. The form shows you everything it will send first.</p>
+          <ul className="prose stack-sm" style={{ paddingLeft: '1.2rem' }}>
+            <li>It sends what you wrote, the kind of report, and technical details about the page you were on (the page name, your window size, browser, and your colour and text settings).</li>
+            <li>It can include a screenshot, only if you add one. A screenshot can show your answers, so check it first.</li>
+            <li>It can include your email address, only if you type one in, so we can reply.</li>
+            <li>It never includes your answers, notes, name or profile.</li>
+          </ul>
+          <p className="prose">Reports are emailed to the people running the beta. They are used to fix problems and are deleted when the beta ends.</p>
+        </section>
+      )}
       <section className="stack" aria-labelledby="share">
         <h2 id="share" style={{ fontSize: '1.5rem' }}>Sharing a {SHARE_NAME}</h2>
         <p className="prose">A {SHARE_NAME} contains only the summary sections you choose, never your raw answers. A private link holds that summary inside the link itself. We don’t store it anywhere, so we can’t delete it. Only send it to people you trust.</p>

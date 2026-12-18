@@ -1,3 +1,4 @@
+import { UNLOCKED_STATE } from './unlocked';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
@@ -5,7 +6,7 @@ const seed = JSON.parse(readFileSync(new URL('./seed.json', import.meta.url), 'u
 const load = (page: Page, state = seed) => page.addInitScript((s) => { if (!localStorage.getItem('spikeline:v1')) localStorage.setItem('spikeline:v1', JSON.stringify(s)); }, state);
 
 test('new visitor picks colours with the keyboard; it applies instantly and survives a reload with no flash', async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: 'light' });
+  const ctx = await browser.newContext({ colorScheme: 'light', storageState: UNLOCKED_STATE });
   const page = await ctx.newPage();
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'bright-light');
@@ -26,7 +27,7 @@ test('new visitor picks colours with the keyboard; it applies instantly and surv
 });
 
 test('Match my device follows the system setting live', async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: 'light' });
+  const ctx = await browser.newContext({ colorScheme: 'light', storageState: UNLOCKED_STATE });
   const page = await ctx.newPage();
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'bright-light');

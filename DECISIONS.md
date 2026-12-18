@@ -49,6 +49,15 @@ Where the build departs from, or fills a gap in, `spikeline-build-brief.md`. The
 - **Phone header:** the wordmark and Need support? share the first row.
 - **Copy:** Spikeprint text is first person; the app’s own results are second person.
 
+## Beta (10-day test with real users)
+- **One switch:** `VITE_BETA` (default on). Off removes the password screen, the bug button, the Beta tag, the footer build number, the beta privacy section, and the search-engine block.
+- **Bug reports break the “nothing leaves your device” promise, so they are strictly opt-in.** Nothing is sent until Send is pressed. The form lists every detail it will send. The details are a fixed list, never answers, notes, name, profile or link contents (the server also drops anything not on the list). Privacy and Welcome wording changes while the beta is on.
+- **Screenshots are attached by the person**, not captured automatically (no extra library, works on phones). They are shrunk in the browser first and checked on the server.
+- **Sending needs a server.** A Cloudflare Worker (`worker/index.ts`, config in `wrangler.jsonc`), with the same code available as a Pages Function (`functions/`), at the site’s own address (`/api/feedback`) emails the report through Resend. Because it is the same address, the strict content security policy and “no third-party requests from the browser” still hold. The email address and API key live only in Cloudflare settings.
+- **Password gate is not security** (the check is in the browser). It stores only a hash, and is explained honestly in `docs/BETA.md`, with Cloudflare Access as the real option.
+- **Unlock is remembered in localStorage** (`spikeline:beta`), not a cookie, so the “no cookies” promise holds.
+- **The button sits first-in-footer-order** (last in the page order) and the page gets bottom padding, so it never covers content; it is hidden when printing.
+
 ## Not done yet
 - The manual accessibility pass (NVDA, VoiceOver, zoom) and the other browsers (Firefox, Safari, iOS Safari, Android Chrome). Only Chromium has been tested.
 - PDF tagging has not been checked.

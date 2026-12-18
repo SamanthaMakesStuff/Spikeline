@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LiveRegion } from '../a11y/LiveRegion';
+import { APP_NAME, BETA, BUILD_ID, SURVEY_URL } from '../config';
 import { STORAGE_FAILED } from '../content/copy';
 import { useStore } from '../storage/store';
 import { applySettings } from '../design/theme';
@@ -75,7 +76,9 @@ export function Layout() {
           <Link to="/privacy">Privacy</Link>
           <Link to="/next-steps">Next steps</Link>
           <Link to="/support">Support</Link>
+          {BETA && SURVEY_URL && <a href={SURVEY_URL} rel="noopener noreferrer">Beta survey</a>}
         </nav>
+        {BETA && <p className="small muted">Beta version {BUILD_ID}</p>}
       </footer>
       <SupportPanel />
       <Dialog id="colours" open={coloursOpen} onClose={closeColours} title="Colours">
@@ -86,8 +89,8 @@ export function Layout() {
   );
 }
 
-/** Minimal frame for a shared Spikeprint: the viewer’s own colours, a Colours button and support, nothing of the app’s data. */
-export function ViewLayout() {
+/** Minimal frame (Colours, Need support?, nothing of the app’s data) used by a shared Spikeprint and the beta password screen. */
+export function MinimalFrame({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   useApplySettings();
   const coloursOpen = useUI((s) => s.coloursOpen);
   const closeColours = useUI((s) => s.closeColours);
@@ -101,16 +104,22 @@ export function ViewLayout() {
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" style={{ fill: 'var(--butter)', stroke: 'var(--on-support)', strokeWidth: 1.5 }} /></svg>
           Need support?
         </button>
-        <Link to="/" className="wordmark">Spikeline</Link>
+        <span className="brand"><Link to="/" className="wordmark">{APP_NAME}</Link>{BETA && <span className="chip beta-tag">Beta</span>}</span>
         <div className="header-actions"><button type="button" className="btn" onClick={openColours}>Colours</button></div>
       </header>
-      <main id="main"><Outlet /></main>
-      <footer className="page no-print" style={{ paddingTop: 0 }}>
-        <p><Link to="/">Make your own with Spikeline</Link></p>
-      </footer>
+      <main id="main">{children}</main>
+      {footer && <footer className="page no-print" style={{ paddingTop: 0 }}>{footer}</footer>}
       <SupportPanel />
-      <Dialog id="colours" open={coloursOpen} onClose={closeColours} title="Colours"><ThemePicker idPrefix="view-theme" /></Dialog>
+      <Dialog id="colours" open={coloursOpen} onClose={closeColours} title="Colours"><ThemePicker idPrefix="frame-theme" /></Dialog>
       <LiveRegion />
     </>
+  );
+}
+
+export function ViewLayout() {
+  return (
+    <MinimalFrame footer={<p><Link to="/">Make your own with Spikeline</Link></p>}>
+      <Outlet />
+    </MinimalFrame>
   );
 }

@@ -17,27 +17,35 @@ Screenshots of every main screen in all six themes are in `docs/screenshots/`.
 
 All answers stay in the browser's `localStorage`. There is no server, analytics, cookies or third-party request. Content (item bank, copy, signposting) lives in `src/content/`.
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare
 
-Spikeline is a static site, so Cloudflare Pages needs no server settings.
+Spikeline deploys to Cloudflare as a **Worker with static assets** (`wrangler.jsonc`). The built site is served as is, and one small Worker handles the beta bug-report route.
 
-1. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git**, and choose this repository.
-2. Use these build settings:
+1. In the Cloudflare dashboard go to **Workers & Pages → Create → Import a repository**, and choose this repository.
+2. Use these settings:
 
    | Setting | Value |
    |---|---|
-   | Production branch | `main` (merge the working branch first) |
-   | Framework preset | None |
+   | Production branch | `main` |
    | Build command | `npm run build` |
-   | Build output directory | `dist` |
-   | Environment variable | `NODE_VERSION` = `22` (the `.nvmrc` file also says 22) |
+   | Deploy command | `npx wrangler deploy` |
+   | Build variable | `NODE_VERSION` = `22` (the `.nvmrc` file also says 22) |
 
-3. Save and deploy. Every push to a branch gets its own preview address, which is handy for testing.
-4. Optional: add a custom domain under **Custom domains**.
+3. The `"name"` in `wrangler.jsonc` must match the Worker's name in the dashboard.
+4. Every push to a branch can get its own preview address, which is handy for testing.
+5. Optional: add a custom domain under **Settings → Domains & Routes**.
 
-The security headers (strict Content Security Policy, no referrer, no sniffing, no framing) and cache rules come from `public/_headers`, which Pages applies automatically. The same policy is also built into the page as a meta tag. A test (`src/deploy.test.ts`) keeps the two in step.
+The security headers (strict Content Security Policy, no referrer, no sniffing, no framing) and cache rules come from `public/_headers`, which Cloudflare applies to the site's files. The same policy is also built into the page as a meta tag. A test (`src/deploy.test.ts`) keeps the two in step.
+
+To test the Worker on your own computer: `npm run build`, then `npx wrangler dev` (put test values in `.dev.vars`, copied from `.dev.vars.example`).
 
 Check these before you share the address:
 - Leave **Web Analytics** (and any other Cloudflare analytics) switched **off** for this project. Spikeline promises no analytics, and the Privacy page says so.
 - Open the live site once and check the browser console for Content Security Policy errors.
 - Check `src/content/signposting.ts` and `src/pages/Info.tsx` for the `VERIFY` notes: phone numbers, wording and links need checking before launch, and every six months after.
+
+(The code also works as a Cloudflare **Pages** project: `functions/` holds the same bug-report code in Pages form.)
+
+## Beta mode
+
+While `VITE_BETA` is not `false`, the site shows a beta password screen, a Report a bug button on every page, and a Beta tag. Setup, the password, rate limiting and the end-of-beta checklist are in [docs/BETA.md](docs/BETA.md).

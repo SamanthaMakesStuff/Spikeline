@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { UNLOCKED_STATE } from './unlocked';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
@@ -87,7 +88,7 @@ test('private link: warns first, opens in a fresh browser with no data, and hold
   // The link carries computed results, not answers.
   expect(decodeURIComponent(link)).not.toMatch(/C1\.1|answeredAt|dependsTypical/);
 
-  const fresh = await browser.newContext();
+  const fresh = await browser.newContext({ storageState: UNLOCKED_STATE });
   const viewer = await fresh.newPage();
   const requests: string[] = [];
   viewer.on('request', (r) => requests.push(r.url()));
